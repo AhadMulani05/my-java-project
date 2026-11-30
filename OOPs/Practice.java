@@ -60,18 +60,23 @@ class Employee {
     }
 }
 
-public class Practice {
+class BankAccount {
+    int accountNumber;
+    int balance;
+
+    final void displayAccount() {
+        System.out.println(accountNumber + " " + balance);
+    }
+}
+
+public class Practice
+ {
     public static void main(String[] args) {
-        Employee e1 = new Employee("Ahad", 101);
-        Employee.company = "TCS";
-        Employee.changeCompany("Infoysis");
-        e1.display();
+        BankAccount b = new BankAccount();
 
+        b.accountNumber = 123456;
+        b.balance = 50000;
 
-        Employee e2 = new Employee("Rahul", 102);
-
-        Employee.changeCompany("Infoysis");
-        e2.display();
-
+        b.displayAccount();
     }
 }
