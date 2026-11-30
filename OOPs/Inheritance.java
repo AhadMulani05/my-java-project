@@ -19,10 +19,40 @@ class Stud extends Person {
     }
 }
 
+class Empolyee {
+    String name;
+    int sal;
+
+    Empolyee(String name, int sal) {
+        this.name = name;
+        this.sal = sal;
+    }
+
+    void displayEmployee() {
+        System.out.println("Name: " + name);
+        System.out.println("Sal: " + sal);
+    }
+}
+
+class Developer extends Empolyee {
+    String programmingLanguage;
+
+    Developer(String name, int sal, String programmingLanguage) {
+        super(name, sal);
+        this.programmingLanguage = programmingLanguage;
+    }
+
+    void writeCode() {
+        System.out.println("Programming lang: " + programmingLanguage);
+        System.out.println("Developer is writing code");
+    }
+}
+
 public class Inheritance {
     public static void main(String[] args) {
-        Stud s1 = new Stud("Ahad", 21, 101);
+        Developer d1 = new Developer("Ahad", 50000, "Java");
 
-        s1.display();
+        d1.displayEmployee();
+        d1.writeCode();
     }
 }
