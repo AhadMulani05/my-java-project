@@ -96,6 +96,63 @@ public class Practice {
         newNode.next = nextNode;
     }
 
+    public static void insertBeforeValue(Node1 newHead, int val, int before) {
+        Node1 temp = newHead;
+
+        while(temp.next.data != before) {
+            temp = temp.next;
+        }
+
+        Node1 newNode = new Node1(val);
+
+        Node1 nextNode = temp.next;
+        temp.next = newNode;
+        newNode.next = nextNode;
+    }
+
+    public static Node1 deleteNodeAtHead(Node1 newHead) {
+        Node1 temp = newHead;
+
+        if(temp.next != null)
+            temp = temp.next;
+
+        newHead.next = null;
+
+        return temp;
+    }
+
+    public static void deleteNodeAtTail(Node1 newHead1) {
+        Node1 temp = newHead1;
+
+        while(temp.next.next != null) {
+            temp = temp.next;
+        }
+
+        temp.next = null;
+    }
+
+    public static void deleteAtKNode(Node1 newHead1, int val) {
+        int len = 1;
+        Node1 temp = newHead1;
+
+        while(len < val-1) {
+            len++;
+            temp = temp.next;
+        }
+
+        temp.next = temp.next.next;
+    }
+
+    public static void deleteNodeAtValue(Node1 newHead1, int val) {
+        Node1 temp = newHead1;
+
+        while(temp.next.data != val) {
+            temp = temp.next;
+        }
+
+        temp.next = temp.next.next;
+    }
+
     public static void main(String[] args) {
         int[] arr = {5,1,4,2,3};
 
@@ -124,5 +181,25 @@ public class Practice {
         insertAtKPos(newHead, 3, 9);
 
         printLL(newHead);
+
+        insertBeforeValue(newHead, 30, 2);
+
+        printLL(newHead);
+
+        Node1 newHead1 = deleteNodeAtHead(newHead);
+
+        printLL(newHead1);
+
+        deleteNodeAtTail(newHead1);
+
+        printLL(newHead1);
+
+        deleteAtKNode(newHead1, 4);
+
+        printLL(newHead1);
+
+        deleteNodeAtValue(newHead1, 30);
+
+        printLL(newHead1);
     }
 }
